@@ -38,6 +38,10 @@ Go to the list module an create a "Cookie" record for each cookie you use on you
 	
 Fill out the fields as accurate as possible
 
+.. note::
+
+   When a visitor withdraws the consent, cookies are only deleted if their exact names are entered in the field "Cookie name", separated by comma. "\*" is a wildcard, e.g. ``_ga, _ga_*``. Cookies of other domains (e.g. facebook.com) cannot be deleted.
+
 .. figure:: ../Images/wcm_screenshot7.jpg
    :class: with-shadow
    :alt: Cookie information

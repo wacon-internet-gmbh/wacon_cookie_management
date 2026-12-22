@@ -33,6 +33,7 @@ Cookies
 1. Create a folder in your page tree (e.g. "cookies")
 2. Switch to the list module and add a new record (Wacon Cookie Management -> Cookie) for each used cookie
 3. Fill out the fields according for each cookie
+4. Enter the exact cookie names in the field "Cookie name", separated by comma. "\*" is a wildcard (e.g. ``_ga, _ga_*``). These cookies are deleted when a visitor withdraws the consent. Please note: cookies are only deleted if their names are entered in this field. Cookies of other domains (e.g. facebook.com) cannot be deleted
 
 Include plugin
 ----------------------------------

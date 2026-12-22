@@ -15,6 +15,7 @@ WCM ist eine TYPO3 Extension, die es den Besuchern Ihrer Website erlaubt, die be
 1. Erstellen Sie einen Ordner im Seitenbaum
 2. Wechseln Sie im angelegten Ordner auf die Listenansicht und fügen Sie einen neuen Datensatz hinzu (Wacon Cookie Management -> Cookie)
 3. Füllen Sie die benötigten Felder Ihren Cookies entsprechend aus, die Sie auf der Seite nutzen und speichern Sie Ihre Einstellungen (Erklärungen der einzelnen Eingabefeldern finden Sie im Wiki)
+4. Tragen Sie im Feld "Cookiename" die genauen Namen der Cookies ein, getrennt durch Komma. "*" ist ein Platzhalter (z. B. "_ga, _ga_*"). Diese Cookies werden gelöscht, wenn ein Besucher seine Einwilligung widerruft. Bitte beachten Sie: Das Löschen funktioniert nur, wenn die Namen in diesem Feld eingetragen sind. Cookies fremder Domains (z. B. facebook.com) können nicht gelöscht werden
 
 ## WCM Script einbinden
 1. Erstellen Sie ein Content-Element Plugin auf einer Seite oder einem Teil der Seite, die immer beim Aufruf Ihrer Website mitgeladen wird und wählen Sie das Plugin "Cookie Freigabe" aus

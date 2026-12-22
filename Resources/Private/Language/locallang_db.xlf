@@ -34,6 +34,9 @@
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.cookiename">
 				<source>Cookie name</source>
 			</trans-unit>
+			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.cookiename.description">
+				<source>Cookies are only deleted on withdrawal of consent if their exact names are entered here, separated by comma. "*" is a wildcard, e.g. "_ga, _ga_*". Cookies of other domains (e.g. facebook.com) cannot be deleted.</source>
+			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.laufzeit">
 				<source>Duration</source>
 			</trans-unit>

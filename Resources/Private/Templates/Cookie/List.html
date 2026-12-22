@@ -45,7 +45,7 @@
       <p tabindex="0" class="text-center cookie-acc cookie-n info-show" data-hide="<f:translate key='cookiefreigabe.cookiehide' />"  data-show="<f:translate key='cookiefreigabe.cookieshow' />" aria-expanded="false"><f:translate key="cookiefreigabe.cookieshow" /><span class="arrow down"></span></p>
       <div class="info-text">
         <f:for each="{cookies0}" as="cookie">
-          <div class="cookie-info cookieinfo-{cookie.uid}">
+          <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
             <p><b>{cookie.bezeichnung}</b></p>
             <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
             <table>
@@ -69,7 +69,7 @@
          <p tabindex="0" class="text-center cookie-acc cookie-s info-show" data-hide="<f:translate key='cookiefreigabe.cookiehide' />"  data-show="<f:translate key='cookiefreigabe.cookieshow' />" aria-expanded="false"><f:translate key="cookiefreigabe.cookieshow" /><span class="arrow down"></span></p>
      <div class="info-text">
           <f:for each="{cookies1}" as="cookie">
-            <div class="cookie-info cookieinfo-{cookie.uid}">
+            <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
               <div tabindex="0" class="cookie-id cookie{cookie.uid}  cookie-off" role="switch" aria-checked="false"><div class="activated"><span class="on"></span></div></div>
               <p><b>{cookie.bezeichnung}</b></p>
               <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
@@ -94,7 +94,7 @@
       <div class="info-text">
           
           <f:for each="{cookies2}" as="cookie">
-            <div class="cookie-info cookieinfo-{cookie.uid}">
+            <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
               <div tabindex="0" class="cookie-id cookie{cookie.uid}  cookie-off"  role="switch" aria-checked="false"><div class="activated"><span class="on"></span></div></div>
               <p><b>{cookie.bezeichnung}</b></p>
               <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
@@ -118,7 +118,7 @@
       <p tabindex="0" class="text-center cookie-acc cookie-e info-show" data-hide="<f:translate key='cookiefreigabe.cookiehide' />"  data-show="<f:translate key='cookiefreigabe.cookieshow' />" aria-expanded="false"><f:translate key="cookiefreigabe.cookieshow" /><span class="arrow down"></span></p>
         <div class="info-text">
           <f:for each="{cookies3}" as="cookie">
-            <div class="cookie-info cookieinfo-{cookie.uid}">
+            <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
              <div tabindex="0" class="cookie-id cookie{cookie.uid}  cookie-off"  role="switch" aria-checked="false"><div class="activated"><span class="on"></span></div></div>
               <p><b>{cookie.bezeichnung}</b></p>
               <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>

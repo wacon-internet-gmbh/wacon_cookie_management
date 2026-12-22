@@ -71,6 +71,7 @@ return [
         'cookiename' => [
             'exclude' => true,
             'label' => 'LLL:EXT:wacon_cookie_management/Resources/Private/Language/locallang_db.xlf:tx_waconcookiemanagement_domain_model_cookie.cookiename',
+            'description' => 'LLL:EXT:wacon_cookie_management/Resources/Private/Language/locallang_db.xlf:tx_waconcookiemanagement_domain_model_cookie.cookiename.description',
             'config' => [
                 'type' => 'input',
                 'size' => 30,

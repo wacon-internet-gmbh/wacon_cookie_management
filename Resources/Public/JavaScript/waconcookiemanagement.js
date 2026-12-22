@@ -32,8 +32,7 @@ function loadCookies()
     wert = resc[0];
     params = [];
     if (wert == "setwcmmax") {
-        $("cookiecat").addClass('cookie-on');
-        $("cookiecat").removeClass('cookie-off');
+        $(".cookiecat, .cookie-id").addClass('cookie-on').removeClass('cookie-off').attr('aria-checked', true);
         params['max'] =1;
     } else {
         res = wert.split("c");
@@ -41,15 +40,96 @@ function loadCookies()
             if (val == 'max') {
             } else {
                 $(".cookie-id.cookie" + val).addClass('cookie-on');
-                $(".cookie-id.cookie" + val).removeClass('cookie-off');
+                $(".cookie-id.cookie" + val).removeClass('cookie-off').attr('aria-checked', true);
                 params[val] =1;
             }
         });
     }
 }
+/**
+ * Splits the "Cookie name" field of a cookie record into patterns.
+ * Names are separated by comma, semicolon or whitespace. "*" and placeholders
+ * like <id> or [id] stand for any characters, e.g. "_ga, _ga_*, _gat_<id>".
+ */
+function getCookiePatterns(cookienames) {
+    var patterns = [];
+    jQuery.each((cookienames || "").replace(/<[^>]*>|\[[^\]]*\]/g, "*").split(/[,;\s]+/), function (i, name) {
+        // Ignore entries that would match (nearly) every cookie
+        if (name.replace(/\*/g, "").length < 2) {
+            return;
+        }
+        var regex = name.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*+/g, ".*");
+        patterns.push(new RegExp("^" + regex + "$"));
+    });
+    return patterns;
+}
+
+function matchesCookiePattern(cname, patterns) {
+    return patterns.some(function (pattern) {
+        return pattern.test(cname);
+    });
+}
+
+/**
+ * A cookie can only be deleted with the domain and path it was set with. Both
+ * are not readable, so try all that are possible for the current page.
+ */
+function deleteCookie(cname) {
+    var domains = [""];
+    var hostparts = location.hostname.split(".");
+    while (hostparts.length > 1) {
+        domains.push(";domain=" + hostparts.join("."));
+        hostparts.shift();
+    }
+    var paths = ["/"];
+    var path = "";
+    jQuery.each(location.pathname.split("/"), function (i, part) {
+        if (part !== "") {
+            path += "/" + part;
+            paths.push(path, path + "/");
+        }
+    });
+    jQuery.each(domains, function (i, domain) {
+        jQuery.each(paths, function (j, path) {
+            document.cookie = cname + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;max-age=0;path=" + path + domain;
+        });
+    });
+}
+
+/**
+ * Deletes the cookies of all cookie records the visitor has not accepted.
+ * Does nothing as long as the visitor has not made a choice.
+ */
+function deleteRefusedCookies() {
+    var consent = getCookie("waconcookiemanagement").split("ts")[0];
+    if (consent == "" || consent == "setwcmmax") {
+        return;
+    }
+    var accepted = consent.split("c");
+    var keep = [/^waconcookiemanagement$/];
+    var refused = [];
+    $(".waconcookiemanagement .cookie-info").each(function () {
+        var uid = ($(this).attr("class").match(/cookieinfo-(\d+)/) || [])[1];
+        var patterns = getCookiePatterns($(this).attr("data-cookienames"));
+        // Necessary cookies have no switch
+        if ($(this).find(".cookie-id").length == 0 || accepted.indexOf(uid) !== -1) {
+            keep = keep.concat(patterns);
+        } else {
+            refused = refused.concat(patterns);
+        }
+    });
+    jQuery.each(document.cookie.split(";"), function (i, cookie) {
+        var cname = cookie.split("=")[0].trim();
+        if (matchesCookiePattern(cname, refused) && !matchesCookiePattern(cname, keep)) {
+            deleteCookie(cname);
+        }
+    });
+}
+
 $(document).ready(function () {
     $('.waconcookiemanagement').prependTo("body");
     loadCookies();
+    deleteRefusedCookies();
     if (wert == "") {
         if (!$(".waconcookiemanagement").hasClass("firsthidden")) {
             $(".waconcookiemanagement").show();
