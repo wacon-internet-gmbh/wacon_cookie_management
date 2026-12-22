@@ -17,6 +17,18 @@
     overflow: auto;
     background: rgba(0, 0, 0, 0.5);
     font-weight: 300;
+    /* Reset browser styles of <dialog> */
+    box-sizing: border-box;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+}
+
+.waconcookiemanagement::backdrop {
+    background: transparent;
 }
 
 .cookie-set.script img , .cookie-set-direct.script img {
@@ -54,7 +66,35 @@
     text-decoration: none;
 }
 
+/* Reset browser styles of <button> */
+#CookieBox button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #333333;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+}
+
+/* Dark ring with white gap, visible on every background */
+#CookieBox :focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+/* Headings only get the focus by script, they are no controls */
+#CookieBox .h2:focus {
+    outline: none;
+    box-shadow: none;
+}
+
 #CookieBox {
+    box-sizing: border-box; /* otherwise the padding pushes the bottom of the box out of the viewport */
     z-index: 201;
     position: fixed;
     top: 10%;
@@ -192,7 +232,8 @@
     text-align: right;
 }
 
-#CookieBox .text-back-right a {
+#CookieBox .text-back-right a,
+#CookieBox .text-back-right button {
     display: inline-block;
     
     margin-right: 10px;
@@ -241,6 +282,13 @@
 
 #CookieBox .info-text {
     display: none;
+}
+
+#CookieBox .cookie-acc {
+    display: block;
+    width: 100%;
+    margin: 0 auto 10px;
+    font-size: 1.1rem;
 }
 
 #CookieBox .info-show {
@@ -319,7 +367,7 @@
     width: 40px;
     height: 20px;
     border-radius: 10px;
-    background: #ccc;
+    background: #898989; /* lightest grey with a contrast of 3:1 to the category background #eee */
     display: inline-block;
 }
 
@@ -341,6 +389,12 @@
 
 #CookieBox .cookie-on .on, #CookieBox2 .cookie-on .on {
     float: right;
+}
+
+/* The cookie list only displays the state */
+#CookieBox2 .cookie-id,
+#CookieBox2 .on {
+    cursor: default;
 }
 
 #CookieBox .arrow, #CookieBox2 .arrow {
@@ -367,12 +421,57 @@
     margin-top: -5px;
 }
 
+/* Buttons of both pages: stay visible at the bottom of the box while the content scrolls */
+#CookieBox .middle-center,
+#CookieBox .intro {
+    /* Hand the background of the box down to the sticky buttons, also if a site overrides it */
+    background: inherit;
+}
+
+#CookieBox .cookie-intro-buttons,
+#CookieBox .cookie-fix {
+    position: -webkit-sticky;
+    position: sticky;
+    bottom: -20px; /* bottom padding of #CookieBox */
+    z-index: 1;
+    margin-top: 15px;
+    padding: 5px 0; /* room for the focus outline */
+    background: inherit;
+}
+
+/* Fades out the text above the buttons, to show that there is more to read */
+#CookieBox .cookie-intro-buttons:before,
+#CookieBox .cookie-fix:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 20px;
+    background: inherit;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent);
+    mask-image: linear-gradient(to top, #000, transparent);
+    pointer-events: none;
+}
+
+/* Keyboard focus must not end up behind the buttons */
+#CookieBox .box-cookie-management [tabindex],
+#CookieBox .box-cookie-management button,
+#CookieBox .box-cookie-management a {
+    scroll-margin-bottom: 170px;
+}
+
 /* CookieFix unterer Bereich mit Buttons */
 #CookieBox .cookie-fix {
     display: none;
-    overflow: auto;
-    padding: 20px 0 0 0;
-    margin: 25px 30px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+#CookieBox .cookie-fix:after {
+    content: '';
+    display: block;
+    clear: both;
 }
 
 .waconcookiemanagementlist #CookieBox .cookie-fix {
@@ -402,7 +501,7 @@
     text-align: center;
     cursor: pointer;
 width:80%;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 #CookieBox .cookie-fix .cookie-legal {
@@ -450,4 +549,117 @@ width:80%;
         width: 87%;
     }
 
+}
+
+/* Long words in headings, e.g. "Datenschutzeinstellungen", must fit on narrow phones */
+@media (max-width: 500px) {
+    #CookieBox .intro > .h2,
+    #CookieBox .box-cookie-management-in > .h2 {
+        width: 100%;
+        font-size: 1.35rem;
+        overflow-wrap: break-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+}
+
+/* Compact buttons, so that enough of the intro text stays readable */
+@media (max-width: 786px), (max-height: 500px) {
+    #CookieBox .cookie-intro-buttons p {
+        width: auto;
+        margin: 0 auto 8px;
+    }
+
+    #CookieBox .cookie-intro-buttons .cookie-btn {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+    }
+
+    /* Second page: "save" and "back" side by side, "required only" below */
+    #CookieBox .cookie-fix {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #CookieBox .cookie-fix .text-back-right {
+        display: contents;
+    }
+
+    #CookieBox .cookie-fix .cookie-save,
+    #CookieBox .cookie-fix .cookieback {
+        float: left;
+        width: calc(50% - 4px);
+        margin: 0 0 8px;
+    }
+
+    #CookieBox .cookie-fix .cookieback {
+        float: right;
+    }
+
+    #CookieBox .cookie-fix .cookie-refuse {
+        clear: both;
+        width: 100%;
+        margin: 0 0 8px;
+    }
+
+    #CookieBox .cookie-fix .cookie-btn {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    #CookieBox .cookie-fix .cookie-save .cookie-btn {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+/* Low viewports, e.g. phones in landscape mode: buttons side by side */
+@media (max-height: 500px) and (min-width: 500px) {
+    #CookieBox .cookie-intro-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    #CookieBox .cookie-intro-buttons p {
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    #CookieBox .cookie-intro-buttons .cookie-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        font-size: 1rem;
+    }
+
+    #CookieBox .cookie-fix .cookie-save,
+    #CookieBox .cookie-fix .cookieback {
+        width: calc(25% - 10px);
+    }
+
+    #CookieBox .cookie-fix .cookieback {
+        float: left;
+        margin-left: 10px;
+    }
+
+    #CookieBox .cookie-fix .cookie-refuse {
+        clear: none;
+        float: right;
+        width: 50%;
+    }
+
+    #CookieBox .cookie-fix .cookie-btn {
+        font-size: 1rem;
+    }
+}
+
+/* Too low for sticky buttons, e.g. strongly zoomed pages */
+@media (max-height: 300px), (max-height: 400px) and (max-width: 499px) {
+    #CookieBox .cookie-intro-buttons,
+    #CookieBox .cookie-fix {
+        position: static;
+    }
 }

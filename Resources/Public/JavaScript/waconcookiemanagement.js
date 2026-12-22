@@ -45,6 +45,10 @@ function loadCookies()
             }
         });
     }
+    // The cookie list only displays the state, so it has a text instead of a switch
+    $(".cookie-infolist .cookie-on[data-on]").each(function () {
+        $(this).attr("aria-label", $(this).attr("data-on")).removeAttr("aria-checked");
+    });
 }
 /**
  * Splits the "Cookie name" field of a cookie record into patterns.
@@ -126,15 +130,76 @@ function deleteRefusedCookies() {
     });
 }
 
+/**
+ * Returns the cookie box as native <dialog>, which keeps the keyboard focus inside
+ * the box. Overridden templates may still use <section>, so replace that element.
+ */
+function getCookieDialog() {
+    var $box = $(".waconcookiemanagement").first();
+    if ($box.length && !$box.is("dialog")) {
+        var dialog = document.createElement("dialog");
+        jQuery.each($box[0].attributes, function (i, attribute) {
+            dialog.setAttribute(attribute.name, attribute.value);
+        });
+        $(dialog).append($box.contents());
+        $box.replaceWith(dialog);
+        $box = $(dialog);
+        $box.find(".cookie-acc, .cookieclose").not("button").attr("role", "button");
+    }
+    return $box;
+}
+
 $(document).ready(function () {
-    $('.waconcookiemanagement').prependTo("body");
+    var $dialog = getCookieDialog();
+    var dialog = $dialog[0];
+    var opener = null;
+    // The first choice must not be skipped, neither by the close button nor by Escape
+    var closable = true;
+
+    function openDialog() {
+        $dialog.show();
+        // Browsers without support for <dialog> show the box without focus trap
+        if (dialog && dialog.showModal && !dialog.open) {
+            dialog.showModal();
+        }
+    }
+
+    function closeDialog() {
+        $dialog.hide();
+        if (dialog.open) {
+            dialog.close();
+        }
+        if (opener) {
+            opener.focus();
+            opener = null;
+        }
+    }
+
+    // Shows the first page (".intro") or the individual settings (".box-cookie-management")
+    function showPage(page) {
+        var isIntro = page == ".intro";
+        $dialog.find(".intro").toggle(isIntro);
+        $dialog.find(".box-cookie-management, .cookie-fix").toggle(!isIntro);
+        $("#CookieBox").scrollTop(0);
+        var titleId = $dialog.find(page + " .h2").attr("id");
+        if (titleId) {
+            $dialog.attr("aria-labelledby", titleId);
+        }
+    }
+
+    function focusSettingsTitle() {
+        $dialog.find(".box-cookie-management .h2").first().attr("tabindex", -1).focus();
+    }
+
+    $dialog.prependTo("body");
     loadCookies();
     deleteRefusedCookies();
     if (wert == "") {
         if (!$(".waconcookiemanagement").hasClass("firsthidden")) {
-            $(".waconcookiemanagement").show();
-            $(".waconcookiemanagement .cookie-accept").focus();
+            closable = false;
             $(".cookieclose").hide();
+            openDialog();
+            $(".waconcookiemanagement .cookie-accept").focus();
         }
     }
     $(".cookie-set-direct").click(function (event) {
@@ -152,34 +217,24 @@ $(document).ready(function () {
 
     $(".cookie-set").click(function (event) {
         event.preventDefault();
-        $(".waconcookiemanagement").show();
-        $(".waconcookiemanagement .cookie-accept").focus();
-        if ($(this).hasClass('cookiecontent')) {
-            $(".box-cookie-management").show();
-            $(".box-cookie-management").focus();
-            $(".cookie-fix").show();
-            var varGes = $('#CookieBox').height();
-            var varFix = $('.cookie-fix').height();
-            var neuHeight = varGes - varFix - 100;
-            if (neuHeight >= 300) {
-                $('.box-cookie-management').height(neuHeight);
-            }
-            if (neuHeight < 300) {
-                $('#CookieBox').css("overflow", "auto");
-            }
-            $(".intro").hide();
+        var isContent = $(this).hasClass('cookiecontent');
+        showPage(isContent ? ".box-cookie-management" : ".intro");
+        opener = this;
+        openDialog();
+        if (!isContent) {
+            $(".waconcookiemanagement .cookie-accept").focus();
+        } else {
             var cid = $(this).attr("data-id");
             var child= $(".waconcookiemanagement .box-cookie-management").find('.cookieinfo-' + cid);
             child.parent().show();
             child.parent().prev().hide();
-            child.find(".cookie-id").removeClass('cookie-off').addClass('cookie-on').attr('aria-checked',true);
-        }
-    });
-
-    $(".cookie-set").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            $(this).click();
+            var cookieSwitch = child.find(".cookie-id");
+            cookieSwitch.removeClass('cookie-off').addClass('cookie-on').attr('aria-checked',true);
+            if (cookieSwitch.length) {
+                cookieSwitch.first().focus();
+            } else {
+                focusSettingsTitle();
+            }
         }
     });
 
@@ -203,26 +258,10 @@ $(document).ready(function () {
        
     });
 
-    $(".cookie-save").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
-        }
-    });
-
     $(".cookie-accept").click(function (event) {
         event.preventDefault();
         setCookie("waconcookiemanagement", "max", Date.now());
         reloadCookies();
-    });
-
-    $(".cookie-accept").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
-        }
     });
 
     $(".cookie-refuse").click(function (event) {
@@ -231,55 +270,16 @@ $(document).ready(function () {
         reloadCookies();
     });
 
-    $(".cookie-refuse").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
-        }
-    });
-
     $(".cookie-management").click(function (event) {
         event.preventDefault();
-        $(".box-cookie-management").show();
-        $(".cookieclose").focus();
-
-        $(".cookie-fix").show();
-        var varGes = $('#CookieBox').height();
-        var varFix = $('.cookie-fix').height();
-        var neuHeight = varGes - varFix - 100;
-        if (neuHeight >= 300) {
-            $('.box-cookie-management').height(neuHeight);
-        }
-        if (neuHeight < 300) {
-            $('#CookieBox').css("overflow", "auto");
-        }
-        $(".intro").hide();
-    });
-
-    $(".cookie-management").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
-        }
+        showPage(".box-cookie-management");
+        focusSettingsTitle();
     });
 
     $(".cookieback").click(function (event) {
         event.preventDefault();
-        $(".box-cookie-management").hide();
-        $(".cookie-fix").hide();
-
-        $(".intro").show();
-        $(".intro").focus();
-    });
-
-    $(".cookieback").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
-        }
+        showPage(".intro");
+        $(".waconcookiemanagement .cookie-management").focus();
     });
 
     $(".cookiecat").click(function (event) {
@@ -287,14 +287,6 @@ $(document).ready(function () {
         //alert($(this).attr('class'));
         if($(this).hasClass('cookie-off')) $(this).parent().find(".cookie-off").removeClass('cookie-off').addClass('cookie-on').attr('aria-checked',true);
         else $(this).parent().find(".cookie-on").removeClass('cookie-on').addClass('cookie-off').attr('aria-checked',false);
-    });
-
-    $(".cookiecat").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
-        }
     });
 
     $(".cookie-info .cookie-id").click(function (event) {
@@ -318,16 +310,6 @@ $(document).ready(function () {
         }
     });
 
-    $(".cookie-info .cookie-id").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
-        }
-    });
-
-
-
     $(".cookie-acc").click(function (event) {
         event.preventDefault();
         if($(this).hasClass('info-show')){
@@ -344,25 +326,41 @@ $(document).ready(function () {
         }
     });
 
-    $(".cookie-acc").keypress(function (event) {
-        if (event.key === "Enter") {
+    $(".cookieclose").click(function () {
+        closeDialog();
+    });
+
+    // Also reached if the browser closes the dialog itself, e.g. with Escape
+    $dialog.on("close", closeDialog);
+
+    $dialog.on("cancel", function (event) {
+        if (!closable) {
             event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
         }
     });
 
-  
-
-    $(".cookieclose").click(function () {
-        $(".waconcookiemanagement").hide();
+    $(document).on("keydown", function (event) {
+        if (!dialog || !dialog.open) {
+            return;
+        }
+        // Chrome closes the dialog on the second Escape, even if "cancel" is prevented
+        if (event.key === "Escape" && !closable) {
+            event.preventDefault();
+        }
+        // Holding down Enter on the link to the cookie box must not press "accept all"
+        if (event.key === "Enter" && event.originalEvent.repeat) {
+            event.preventDefault();
+        }
     });
 
-    $(".cookieclose").keypress(function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            // Trigger the button element with a click
-            $(this).click();
+    // Enter and Space for everything that acts as a button but is not a native one
+    $(document).on("keydown", ".cookie-set, .cookie-set-direct, .waconcookiemanagement [role=button], .waconcookiemanagement [role=switch]", function (event) {
+        if (event.target !== this || $(this).is("button") || (event.key !== "Enter" && event.key !== " ")) {
+            return;
+        }
+        event.preventDefault();
+        if (!event.originalEvent.repeat) {
+            this.click();
         }
     });
 
@@ -372,7 +370,7 @@ $(document).ready(function () {
         if (wert != "") {
             // If element is opened and click target is outside it, hide it
             if ($menu.is(':visible') && !$menu.is(e.target) && !$menu.has(e.target).length) {
-                $(".waconcookiemanagement").hide();
+                closeDialog();
             }
         }
     });
