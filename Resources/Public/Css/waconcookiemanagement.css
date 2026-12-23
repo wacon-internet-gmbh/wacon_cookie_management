@@ -36,10 +36,6 @@
     height: auto;
 }
 
-.cookie-information {
-    margin-bottom: 20px;
-}
-
 #CookieBox p,
 #CookieBox h1,
 #CookieBox h2,#CookieBox .h2,
@@ -108,20 +104,6 @@
     border-radius: 5px;
 }
 
-.waconcookiemanagementlist #CookieBox {
-    z-index: 201;
-    position: relative;
-    width: 100%;
-    top: 0%;
-    left: 0%;
-    max-width: 100%;
-    max-height: auto;
-    overflow: auto;
-    background: #fff;
-    padding: 0px;
-    border-radius: 0px;
-}
-
 #CookieBox .h2 {
     text-align: center;
     font-weight: 600;
@@ -165,10 +147,6 @@
 #CookieBox .cookie-btn:hover {
     color: white;
     text-decoration: none;
-}
-
-#CookieBox .cookie-refuse .cookie-btn {
-    background: #ccc;
 }
 
 #CookieBox .cookie-accept-container {
@@ -348,19 +326,6 @@
     width: 80%;
 }
 
-.waconcookiemanagementlist #CookieBox .box-cookie-management {
-    display: block;
-}
-
-.waconcookiemanagementlist #CookieBox .box-cookie-management-in > p {
-    width: 100%;
-    margin: 25px 0 0 0;
-}
-
-.waconcookiemanagementlist #CookieBox .intro p {
-    width: 100%;
-}
-
 
 #CookieBox .activated,
 #CookieBox2 .activated {
@@ -472,10 +437,6 @@
     content: '';
     display: block;
     clear: both;
-}
-
-.waconcookiemanagementlist #CookieBox .cookie-fix {
-    display: block;
 }
 
 #CookieBox .cookie-fix .cookie-save {

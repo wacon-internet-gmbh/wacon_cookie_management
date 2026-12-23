@@ -7,8 +7,9 @@ This version changes the behaviour of existing websites. Please read the notes f
 2. Update the extension and the database structure ("Analyze Database Structure" in the backend or `typo3 extension:setup`). The cookie records have a new field.
 3. Check the field "Cookie name" of all cookie records. Cookies that a visitor has not accepted are now deleted, but only if their exact names are entered here, separated by comma. "*" is a wildcard, e.g. "_ga, _ga_*" for Google Analytics. Names such as "ga_*" without the leading underscore, as shown in older versions of the documentation, do not match.
 4. Check that a cookie is selected in all content elements "WCM Include external resource" and "WCM Include script in header". Without a selected cookie, their content was loaded before consent until now. It is now only loaded after "accept all".
-5. Check if your website uses jQuery, own scripts, own CSS or own templates for the cookie box, see below.
-6. Clear all caches.
+5. Check that the pages for data protection and imprint are selected in the plugin "WCM Cookie - configuration". Without a page, the link is no longer displayed in the cookie box.
+6. Check if your website uses jQuery, own scripts, own CSS or own templates for the cookie box, see below.
+7. Clear all caches.
 
 #### jQuery is no longer loaded
 - The extension does not need jQuery any more. If other scripts of your website use the jQuery file of this extension, including scripts in the content elements of this extension, they stop working ("$ is not defined" or "jQuery is not defined" in the browser console).
@@ -41,7 +42,7 @@ Overridden templates of version 7 keep working, but some new functions are missi
   - `role="heading"`, `aria-labelledby` and the ids: without them, screen readers do not read the headings and the names of the switches correctly
 - Cookielist.html: the changed `<div class="cookie-id ...">`
 - Show.html: the changed `aria-label` for blocked content
-- The new template Consent.html is needed for all scripts and blocked content. If you have replaced `templateRootPaths.0` of the plugins in your TypoScript, add the path of the extension again. Websites that use the constants or site settings for the template paths do not need to change anything.
+- The new template Consent.html is needed for all scripts and blocked content, and the new partial Cookie/Details.html for the cookie box and the list of cookies. If you have replaced `templateRootPaths.0` or `partialRootPaths.0` of the plugins in your TypoScript, add the paths of the extension again. Websites that use the constants or site settings for these paths do not need to change anything.
 
 #### Google Tag Manager with Consent Mode v2 (optional)
 Nothing changes on websites that do not use this new function. To use it, follow the steps in "Google Tag Manager with Consent Mode v2" in Documentation/Configuration/Index.rst. Remove your own integration of the Google Tag Manager first, otherwise it is loaded twice.
@@ -81,10 +82,14 @@ The plugins became separate content elements in version 7. Existing plugins must
 - [FEATURE] The buttons on both pages of the cookie box stay visible at the bottom of the box while the content scrolls
 - [BUGFIX] The cookie box no longer extends beyond the lower edge of the screen on websites without a global "box-sizing: border-box"
 - [BUGFIX] Long headings of the cookie box are no longer cut off on narrow phones
+- [BUGFIX] The links to data protection and imprint in the cookie box are only displayed if a page is selected in the plugin. Without a page, they led to the current page. Overridden List.html templates need the changed conditions `{dataprotection}` and `{imprint}`.
 - [BUGFIX] The cookie box no longer closes when the arrow in a "show/hide" link is clicked
 
 **Clean-up**
 - [TASK] Correct typos in the English texts and complete the German texts in the backend. The plugin "WCM Include external ressource" is now called "WCM Include external resource".
+- [TASK] Move the description of a cookie, which was repeated in List.html and Cookielist.html, to the partial Cookie/Details.html
+- [TASK] Use a PHP attribute instead of an annotation for the default image of a cookie record, because TYPO3 14 no longer evaluates annotations
+- [TASK] Remove CSS rules that were only needed for templates older than version 3.5
 - [TASK] Remove unused code, language files, partials, outdated tests and template texts in the documentation
 
 ## Version 7.1.2

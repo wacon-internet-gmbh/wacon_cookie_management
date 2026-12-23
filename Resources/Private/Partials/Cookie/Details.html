@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Description of a cookie, used in List.html (cookie box) and Cookielist.html (list of cookies)</f:comment>
+<f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
+<table>
+	<f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
+	<f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
+	<f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
+	<f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
+	<f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
+</table>
+</html>

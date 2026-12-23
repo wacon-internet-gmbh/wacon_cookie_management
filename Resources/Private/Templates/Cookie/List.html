@@ -31,8 +31,8 @@
     <p class="cookie-refuse-container" ><button type="button" class="cookie-refuse  cookie-btn cursor" id="data-cookie-refuse"><f:translate key="cookiefreigabe.min" /></button></p>   
     </div>
 <p class="text-right cookie-legal">
-     <f:if condition="dataprotection"><f:link.page pageUid="{dataprotection}"><f:translate key="cookiefreigabe.dataprotection" /></f:link.page></f:if> 
-     <f:if condition="imprint"><f:link.page  pageUid="{imprint}"><f:translate key="cookiefreigabe.imprint" /></f:link.page></f:if>
+     <f:if condition="{dataprotection}"><f:link.page pageUid="{dataprotection}"><f:translate key="cookiefreigabe.dataprotection" /></f:link.page></f:if> 
+     <f:if condition="{imprint}"><f:link.page  pageUid="{imprint}"><f:translate key="cookiefreigabe.imprint" /></f:link.page></f:if>
    </p>
   </div>  
   <div class="box-cookie-management">
@@ -49,14 +49,7 @@
         <f:for each="{cookies0}" as="cookie">
           <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
             <p><b>{cookie.bezeichnung}</b></p>
-            <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-            <table>
-	          <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-   	          <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-	          <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
-	          <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
-	          <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
-            </table>
+            <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
           </div>
         </f:for>
       </div>
@@ -74,14 +67,7 @@
             <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
               <button type="button" class="cookie-id cookie{cookie.uid}  cookie-off" role="switch" aria-checked="false" aria-labelledby="cookie-label-{cookie.uid}"><span class="activated"><span class="on"></span></span></button>
               <p id="cookie-label-{cookie.uid}"><b>{cookie.bezeichnung}</b></p>
-              <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-              <table>
-	            <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-			    <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-	            <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
-	            <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
-	            <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
-              </table>
+              <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
             </div>
           </f:for>
         </div>
@@ -99,14 +85,7 @@
             <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
               <button type="button" class="cookie-id cookie{cookie.uid}  cookie-off" role="switch" aria-checked="false" aria-labelledby="cookie-label-{cookie.uid}"><span class="activated"><span class="on"></span></span></button>
               <p id="cookie-label-{cookie.uid}"><b>{cookie.bezeichnung}</b></p>
-              <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-              <table>
-	            <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-     	        <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-   	            <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
- 	            <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
- 	            <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
- 	          </table>
+              <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
             </div>
           </f:for>
         </div>
@@ -123,22 +102,15 @@
             <div class="cookie-info cookieinfo-{cookie.uid}" data-cookienames="{cookie.cookiename}">
              <button type="button" class="cookie-id cookie{cookie.uid}  cookie-off" role="switch" aria-checked="false" aria-labelledby="cookie-label-{cookie.uid}"><span class="activated"><span class="on"></span></span></button>
               <p id="cookie-label-{cookie.uid}"><b>{cookie.bezeichnung}</b></p>
-              <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-              <table>
-	            <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-       	        <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-	            <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
- 	            <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
-	            <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
- 	          </table>
+              <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
             </div>
           </f:for>
         </div>
       </div>
     </f:if>
 	  <p class="text-right cookie-legal">
-     <f:if condition="dataprotection"  ><f:link.page tabindex="0" pageUid="{dataprotection}"><f:translate key="cookiefreigabe.dataprotection" /></f:link.page></f:if> 
-     <f:if condition="imprint"  ><f:link.page pageUid="{imprint}"><f:translate key="cookiefreigabe.imprint" /></f:link.page></f:if>
+     <f:if condition="{dataprotection}"><f:link.page tabindex="0" pageUid="{dataprotection}"><f:translate key="cookiefreigabe.dataprotection" /></f:link.page></f:if> 
+     <f:if condition="{imprint}"><f:link.page pageUid="{imprint}"><f:translate key="cookiefreigabe.imprint" /></f:link.page></f:if>
    </p>
     </div>
    </div>

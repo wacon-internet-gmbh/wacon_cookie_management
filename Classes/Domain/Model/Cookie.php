@@ -88,13 +88,13 @@ class Cookie extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     protected $nocookietext = '';
 
-
     /**
      * nocookieimage
      *
      * @var \TYPO3\CMS\Extbase\Domain\Model\FileReference
-     * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
      */
+    // Class name and array of TYPO3 13, also supported by TYPO3 14. TYPO3 15 needs Extbase\Attribute\ORM\Cascade('remove')
+    #[\TYPO3\CMS\Extbase\Annotation\ORM\Cascade(['value' => 'remove'])]
     protected $nocookieimage = null;
 
     /**

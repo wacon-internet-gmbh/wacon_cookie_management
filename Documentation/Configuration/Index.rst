@@ -208,6 +208,10 @@ the path in your `constants.typoscript`, in the constant editor or in the site s
     # Show.html (external resources) and Headerscript.html
     plugin.tx_waconcookiemanagement_script.view.templateRootPath = EXT:your_sitepackage/Resources/Private/Templates/Wcm/
 
+The description of a cookie (purpose, vendor, name etc.) is in the partial ``Cookie/Details.html``, which is used by
+List.html and Cookielist.html. Set the path of your own partials with
+``plugin.tx_waconcookiemanagement_cookiefreigabe.view.partialRootPath``.
+
 Only copy the files you need. After an update of the extension, compare them with the new templates. The changes of each
 version are listed in the file CHANGES.md.
 

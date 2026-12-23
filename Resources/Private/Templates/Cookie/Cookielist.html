@@ -40,14 +40,7 @@
             <div class="cookie-id cookie{cookie.uid}  cookie-on" role="img" aria-label="<f:translate key='cookiefreigabe.cookieon' />" data-on="<f:translate key='cookiefreigabe.cookieon' />"><div class="activated"><span class="on"></span></div></div>
               
             <p><b>{cookie.bezeichnung}</b></p>
-            <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-            <table>
-	          <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-   	          <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-	          <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
-	          <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
-	          <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
-            </table>
+            <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
           </div>
         </f:for>
       
@@ -61,14 +54,7 @@
             <div class="cookie-infolist cookieinfo-{cookie.uid}">
               <div class="cookie-id cookie{cookie.uid}  cookie-off" role="img" aria-label="<f:translate key='cookiefreigabe.cookieoff' />" data-on="<f:translate key='cookiefreigabe.cookieon' />"><div class="activated"><span class="on"></span></div></div>
               <p><b>{cookie.bezeichnung}</b></p>
-              <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-              <table>
-	            <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-			    <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-	            <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
-	            <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
-	            <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
-              </table>
+              <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
             </div>
           </f:for>
       
@@ -83,14 +69,7 @@
                <div class="cookie-id cookie{cookie.uid}  cookie-off" role="img" aria-label="<f:translate key='cookiefreigabe.cookieoff' />" data-on="<f:translate key='cookiefreigabe.cookieon' />"><div class="activated"><span class="on"></span></div></div>
               
               <p><b>{cookie.bezeichnung}</b></p>
-              <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-              <table>
-	            <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-     	        <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-   	            <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
- 	            <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
- 	            <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
- 	          </table>
+              <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
             </div>
           </f:for>
      
@@ -104,14 +83,7 @@
             <div class="cookie-infolist cookieinfo-{cookie.uid}">
                <div class="cookie-id cookie{cookie.uid}  cookie-off" role="img" aria-label="<f:translate key='cookiefreigabe.cookieoff' />" data-on="<f:translate key='cookiefreigabe.cookieon' />"><div class="activated"><span class="on"></span></div></div>
                <p><b>{cookie.bezeichnung}</b></p>
-              <f:if condition="{cookie.zweck}"><f:format.html>{cookie.zweck}</f:format.html></f:if>
-              <table>
-	            <f:if condition="{cookie.anbieter}"><tr><td><f:translate key="cookiefreigabe.anbieter" />:</td><td>{cookie.anbieter}</td></tr></f:if>
-       	        <f:if condition="{cookie.cookiename}"><tr><td><f:translate key="cookiefreigabe.cookiename" />:</td><td>{cookie.cookiename}</td></tr></f:if>
-	            <f:if condition="{cookie.laufzeit}"><tr><td><f:translate key="cookiefreigabe.laufzeit" />:</td><td>{cookie.laufzeit}</td></tr></f:if>
- 	            <f:if condition="{cookie.datenschutzlink}"><tr><td><f:translate key="cookiefreigabe.datenschutzlink" />:</td><td>{cookie.datenschutzlink}</td></tr></f:if>
-	            <f:if condition="{cookie.host}"><tr><td><f:translate key="cookiefreigabe.host" />:</td><td>{cookie.host}</td></tr></f:if>
- 	          </table>
+              <f:render partial="Cookie/Details" arguments="{cookie: cookie}" />
             </div>
           </f:for>
     
