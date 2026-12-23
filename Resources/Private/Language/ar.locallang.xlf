@@ -13,7 +13,7 @@
 				<target>Bezeichnung</target>
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.kategorie">
-				<source>Categorie</source>
+				<source>Category</source>
 				<target>Kategorie</target>
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.anbieter">
@@ -25,7 +25,7 @@
 				<target>Zweck</target>
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.cookiename">
-				<source>Cookiename</source>
+				<source>Cookie name</source>
 				<target>اسم ملف تعريف الارتباط</target>
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.laufzeit">
@@ -58,7 +58,7 @@
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.intro2">
 				<target>فيما يلي نظرة عامة على استخدام جميع ملفات تعريف الارتباط</target>
-				<source>Here is an overview of all cookies use</source>
+				<source>Here is an overview of all cookies used</source>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.dataprotection">
 				<source>Privacy Notes</source>
@@ -73,7 +73,7 @@
 				<target>إخفاء معلومات ملفات تعريف الارتباط</target>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.cookieshow">
-				<source>Show Cookie Informationen</source>
+				<source>Show Cookie Information</source>
 				<target>إظهار معلومات ملفات تعريف الارتباط</target>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.extern">
@@ -81,7 +81,7 @@
 				<target>ملفات تعريف الارتباط للمحتوى الخارجي</target>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.externdesc">
-				<source>Content for Videoplatforms und Social Media Platforms will be disabled automaticly. To see
+				<source>Content from video platforms and social media platforms will be disabled automatically. To see
 					content from external sources, you need to enable it in the cookie settings.
 				</source>
 				<target>"سيتم تعطيل محتوى منصات الفيديو ومنصات الوسائط الاجتماعية تلقائيًا. ولمشاهدة المحتوى المقدم من
@@ -93,7 +93,7 @@
 				<target>Cookies für Marketing</target>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.marketingdesc">
-				<source>Marketing cookies from thrid parties will be used to show personal advertisment. They use them
+				<source>Marketing cookies from third parties will be used to show personal advertisements. They use them
 					to track users outside of their own web page.
 				</source>
 				<target>Marketing Cookies werden von Drittanbietern oder Publishern verwendet, um personalisierte
@@ -105,7 +105,7 @@
 				<target>ملفات تعريف الارتباط للإحصاءات</target>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.statistikdesc">
-				<source>Statistic cookies anonymize your data and use it. These information will help us to learn, how
+				<source>Statistic cookies anonymize your data and use it. This information will help us to learn how
 					the users are using our website.
 				</source>
 				<target>تعمل ملفات تعريف الارتباط الخاصة بالإحصاءات على إخفاء هوية بياناتك ومن ثم استخدامها، وهذه
@@ -117,7 +117,7 @@
 				<target>ملفات تعريف الارتباط الضرورية</target>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.notwendigdesc">
-				<source>These cookies are needed to let the basic page functionallity work correctly.</source>
+				<source>These cookies are needed to let the basic page functionality work correctly.</source>
 				<target>يلزم السماح بملفات تعريف الارتباط هذه من أجل عمل الوظائف الأساسية للصفحة بالشكل الصحيح.</target>
 			</trans-unit>
 			<trans-unit id="cookiefreigabe.linkn">

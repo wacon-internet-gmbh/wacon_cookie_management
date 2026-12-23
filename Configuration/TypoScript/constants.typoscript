@@ -9,14 +9,20 @@ plugin.tx_waconcookiemanagement_cookiefreigabe {
     }
 
     settings {
-        # cat=plugin.tx_waconcookiemanagement_cookiefreigabe; type=boolean; label=Load jQuery
-        includeJQuery = 1
+        # cat=plugin.tx_waconcookiemanagement_cookiefreigabe; type=boolean; label=Load jQuery (only for other scripts of the website, not needed by this extension)
+        includeJQuery = 0
 
         # cat=plugin.tx_waconcookiemanagement_cookiefreigabe; type=int+; label=Cookie Storage
         cookieStorage = 0
 
         # cat=plugin.tx_waconcookiemanagement_cookiefreigabe; type=int+; label=Storage for Header scripts
         headerScriptStorage = 0
+
+        # cat=plugin.tx_waconcookiemanagement_cookiefreigabe; type=int+; label=Lifetime of the consent cookie in days (browsers allow up to 400)
+        cookieLifetime = 365
+
+        # cat=plugin.tx_waconcookiemanagement_cookiefreigabe; type=string; label=Google Tag Manager ID (e.g. GTM-XXXXXXX): loaded with Consent Mode v2 after consent, needs cookie records with a Google consent type
+        googleTagManagerId =
     }
 }
 

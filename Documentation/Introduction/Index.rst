@@ -8,7 +8,7 @@ Introduction
 
 What does it do?
 ================
-wacon_cookie_management(WCM) is a TYPO3 extension that enables website owner to comply to the General Data Protection Regulation (GDPR) in terms of the usage of cookies an the inclusion of external ressources. The Plugin displays a cookie consent box whenever the permission of a website visitor is necessary (so called "opt-in" method), saves the settings and generates a cookie to identify the user in further page requests.
+wacon_cookie_management(WCM) is a TYPO3 extension that enables website owner to comply to the General Data Protection Regulation (GDPR) in terms of the usage of cookies and the inclusion of external resources. The Plugin displays a cookie consent box whenever the permission of a website visitor is necessary (so called "opt-in" method), and saves the choice in a cookie in the browser of the visitor. This cookie only contains the choice and its time.
 
 Types of cookies
 ================
@@ -17,8 +17,8 @@ If you run a website you have to consider at least two types of cookies:
 - **necessary cookies** are those which are essential for a website to run properly (e.g. session cookies for a shopping cart or a password protected login area)
 - **non-essential cookies** like tracking or third party cookies. These cookies are usually not necessary (in a technical sense) to run a website  and are therefore subject to approval.
 
-Most common external ressources
-================
+Most common external resources
+==============================
 Ask the website visitor for consent BEFORE you use: 
 
 - social media plugins (e.g. "timelines")
@@ -28,14 +28,16 @@ Ask the website visitor for consent BEFORE you use:
 - all other services included via iframe from an external server
 
 Advantages of wacon_cookie_management(WCM)
-============================
+==========================================
 
 - WCM is easy to integrate
 - WCM offers user control not only for cookies but external resources as well
 - WCM doesn't need third party server or cookies
 - WCM is fully customizable in terms of layout
 - WCM offers TYPO3 editors an easy way to manage cookies, categories of cookies and a plugin for external resources
-- WCM shows reports about the choices visitors made (anonymous by counting every chosen option)
+- WCM can be used with static caching, because pages are the same for all visitors
+- WCM can be operated by keyboard and with screen readers
+- WCM can load the Google Tag Manager with Consent Mode v2
 
 .. _screenshots:
 

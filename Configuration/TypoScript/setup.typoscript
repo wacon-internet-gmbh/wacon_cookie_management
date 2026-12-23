@@ -18,8 +18,12 @@ plugin.tx_waconcookiemanagement_cookiefreigabe {
     persistence {
         storagePid = {$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.cookieStorage}    
     }
+    # An empty field in the plugin does not override the value from TypoScript
+    ignoreFlexFormSettingsIfEmpty = cookieLifetime
     settings {
         cookieStorage = {$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.cookieStorage}
+        cookieLifetime = {$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.cookieLifetime}
+        googleTagManagerId = {$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.googleTagManagerId}
     }
 }
 
@@ -97,7 +101,7 @@ plugin.tx_waconcookiemanagement_headerscript {
     }
 }
 
-[{$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.includeJQuery} == 1]
+["{$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.includeJQuery}" == "1"]
     page.includeJS {
         ajquery = EXT:wacon_cookie_management/Resources/Public/JavaScript/jquery.min.js
     }
@@ -131,6 +135,8 @@ page.headerData.20241113 {
     select {
         pidInList = {$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.headerScriptStorage}
     }
+    # Clear all cached pages when a script in this folder is added, changed or deleted
+    stdWrap.addPageCacheTags = pageId_{$plugin.tx_waconcookiemanagement_cookiefreigabe.settings.headerScriptStorage}
 
     renderObj < tt_content
     renderObj {

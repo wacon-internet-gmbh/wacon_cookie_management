@@ -26,13 +26,19 @@
 				<source>Show image if Cookie is not accepted</source>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.nurlink">
-				<source>Only Show link to cookie box</source>
+				<source>Only show link to cookie box</source>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.imprint">
 				<source>Imprint url</source>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.change">
 				<source>Last change in cookie configuration</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.cookielifetime">
+				<source>Lifetime of the consent cookie in days</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.cookielifetime.description">
+				<source>After this time, visitors are asked for their consent again. 0 = value from TypoScript or site settings (default: 365 days). Browsers limit the lifetime to 400 days. A change applies as soon as a visitor saves a new choice.</source>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.header">
 				<source>Header in cookie box</source>
@@ -42,6 +48,27 @@
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.linktext">
 				<source>Text link to cookie settings</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton">
+				<source>Floating button for the cookie settings</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.description">
+				<source>Stays visible at the bottom of the screen and opens the cookie box again. It appears on all pages that contain this plugin.</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.position">
+				<source>Position of the button</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.position.right">
+				<source>Bottom right</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.position.left">
+				<source>Bottom left</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.distanceside">
+				<source>Distance to the right or left edge in pixels</source>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.distancebottom">
+				<source>Distance to the bottom edge in pixels</source>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.dataprotection">
 				<source>Privacy source url</source>

@@ -23,7 +23,7 @@
 				<source>Marketing</source>
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.kategorie.3">
-				<source>External Ressources</source>
+				<source>External resources</source>
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.anbieter">
 				<source>Vendor</source>
@@ -36,6 +36,24 @@
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.cookiename.description">
 				<source>Cookies are only deleted on withdrawal of consent if their exact names are entered here, separated by comma. "*" is a wildcard, e.g. "_ga, _ga_*". Cookies of other domains (e.g. facebook.com) cannot be deleted.</source>
+			</trans-unit>
+			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.google_consent">
+				<source>Google consent type</source>
+			</trans-unit>
+			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.google_consent.description">
+				<source>Only for Google Tag Manager with Consent Mode v2: What Google may do if the visitor accepts this cookie. Usually "analytics_storage" for Google Analytics and the three "ad_" types for Google Ads. This has no effect until the Google Tag Manager ID is set in TypoScript or in the site settings.</source>
+			</trans-unit>
+			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.google_consent.analytics_storage">
+				<source>analytics_storage: cookies for statistics</source>
+			</trans-unit>
+			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.google_consent.ad_storage">
+				<source>ad_storage: cookies for advertising</source>
+			</trans-unit>
+			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.google_consent.ad_user_data">
+				<source>ad_user_data: send user data to Google for advertising</source>
+			</trans-unit>
+			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.google_consent.ad_personalization">
+				<source>ad_personalization: personalized advertising</source>
 			</trans-unit>
 			<trans-unit id="tx_waconcookiemanagement_domain_model_cookie.laufzeit">
 				<source>Duration</source>
@@ -59,13 +77,13 @@
 				<source>WCM Cookie - contentelement shows list of all cookies</source>
 			</trans-unit>
 			<trans-unit id="tx_wacon_cookie_management_script.name">
-				<source>WCM Include external ressource</source>
+				<source>WCM Include external resource</source>
 			</trans-unit>
 			<trans-unit id="tx_wacon_cookie_management_script.description">
-				<source>WCM Include external ressource</source>
+				<source>WCM Include external resource</source>
 			</trans-unit>
 			<trans-unit id="tx_wacon_cookie_management_headerscript.name">
-				<source>WCM Include  script in header</source>
+				<source>WCM Include script in header</source>
 			</trans-unit>
 			<trans-unit id="tx_wacon_cookie_management_headerscript.description">
 				<source>WCM Include script in header</source>
@@ -95,7 +113,7 @@
 				<source>Show image if Cookie is not accepted</source>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.nurlink">
-				<source>Only Show link to cookie box</source>
+				<source>Only show link to cookie box</source>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.imprint">
 				<source>Imprint url</source>

@@ -41,7 +41,8 @@ settings:
     category: WCM.templates
   plugin.tx_waconcookiemanagement_cookiefreigabe.settings.includeJQuery:
     label: 'Load jQuery'
-    default: true
+    description: 'This extension does not need jQuery. Only enable this setting if other scripts of the website need jQuery and the website does not load it itself.'
+    default: false
     type: bool
     category: WCM.setting
   plugin.tx_waconcookiemanagement_cookiefreigabe.settings.cookieStorage:
@@ -53,4 +54,16 @@ settings:
     label: 'Storage for Header scripts'
     default: 0
     type: int
+    category: WCM.setting
+  plugin.tx_waconcookiemanagement_cookiefreigabe.settings.cookieLifetime:
+    label: 'Lifetime of the consent cookie in days'
+    description: 'After this time, visitors are asked for their consent again. Can be overridden in the plugin. Browsers limit the lifetime to 400 days.'
+    default: 365
+    type: int
+    category: WCM.setting
+  plugin.tx_waconcookiemanagement_cookiefreigabe.settings.googleTagManagerId:
+    label: 'Google Tag Manager ID'
+    description: 'E.g. GTM-XXXXXXX. The Google Tag Manager is loaded with Consent Mode v2 after the visitor has accepted a cookie record with a Google consent type.'
+    default: ''
+    type: string
     category: WCM.setting

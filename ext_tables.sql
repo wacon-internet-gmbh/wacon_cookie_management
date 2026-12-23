@@ -8,6 +8,7 @@ CREATE TABLE tx_waconcookiemanagement_domain_model_cookie (
 	anbieter varchar(255) DEFAULT '' NOT NULL,
 	zweck text,
 	cookiename varchar(255) DEFAULT '' NOT NULL,
+	google_consent varchar(255) DEFAULT '' NOT NULL,
 	laufzeit varchar(255) DEFAULT '' NOT NULL,
 	datenschutzlink varchar(255) DEFAULT '' NOT NULL,
 	host varchar(255) DEFAULT '' NOT NULL,

@@ -54,6 +54,13 @@ class Cookie extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $cookiename = '';
 
     /**
+     * Google consent types which are granted with this cookie, separated by comma
+     *
+     * @var string
+     */
+    protected $googleConsent = '';
+
+    /**
      * laufzeit
      *
      * @var string
@@ -193,6 +200,27 @@ class Cookie extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setCookiename($cookiename)
     {
         $this->cookiename = $cookiename;
+    }
+
+    /**
+     * Returns the googleConsent
+     *
+     * @return string $googleConsent
+     */
+    public function getGoogleConsent()
+    {
+        return $this->googleConsent;
+    }
+
+    /**
+     * Sets the googleConsent
+     *
+     * @param string $googleConsent
+     * @return void
+     */
+    public function setGoogleConsent($googleConsent)
+    {
+        $this->googleConsent = $googleConsent;
     }
 
     /**

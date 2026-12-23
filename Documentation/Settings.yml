@@ -8,10 +8,10 @@
 
 ---
 conf.py:
-    copyright: 2022
+    copyright: 2026
     project: Wacon Cookie Management
-    version: 3.4.0
-    release: 3.4.0
+    version: 8.0.0
+    release: 8.0.0
     intersphinx_mapping:
         t3tsref:
             - http://docs.typo3.org/typo3cms/TyposcriptReference/

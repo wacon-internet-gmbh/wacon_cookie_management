@@ -533,6 +533,65 @@ width:80%;
     cursor: pointer
 }
 
+/* Floating button to open the cookie box, position and distances are set in the plugin */
+.wcm-floating {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    position: fixed;
+    /* Never outside of narrow or low screens, above the home bar of phones */
+    bottom: calc(min(var(--wcm-bottom, 20px), 100vh - 48px) + env(safe-area-inset-bottom, 0px));
+    z-index: 999; /* below the cookie box */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #558217;
+    color: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+.wcm-floating[hidden] {
+    display: none;
+}
+
+.wcm-floating-right {
+    right: min(var(--wcm-side, 20px), 100vw - 48px);
+}
+
+.wcm-floating-left {
+    left: min(var(--wcm-side, 20px), 100vw - 48px);
+}
+
+.wcm-floating:hover {
+    background: #41640f;
+    color: #fff;
+}
+
+.wcm-floating:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.wcm-floating svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+@media print {
+    .wcm-floating {
+        display: none;
+    }
+}
+
 
 @media (max-width: 1000px) {
     #CookieBox {

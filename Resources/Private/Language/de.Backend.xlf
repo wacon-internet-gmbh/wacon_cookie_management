@@ -5,42 +5,103 @@
 		<header/>
 		<body>
 			<trans-unit id="settings.script.cookie">
+				<source>Required Cookie</source>
 				<target>Benötigter Cookie</target>
 			</trans-unit>
+			<trans-unit id="settings.script.direct">
+				<source>Direct accepted</source>
+				<target>Direkt akzeptieren</target>
+			</trans-unit>
+			<trans-unit id="settings.script.cookiecontent">
+				<source>Contentelements (if Cookie is accepted)</source>
+				<target>Inhaltselemente (wenn Cookie erlaubt)</target>
+			</trans-unit>
+			<trans-unit id="settings.script.nocookiecontent">
+				<source>Contentelements (if Cookie is not accepted)</source>
+				<target>Inhaltselemente (wenn Cookie nicht erlaubt)</target>
+			</trans-unit>
 			<trans-unit id="settings.script.text">
+				<source>Show text if Cookie is not accepted</source>
 				<target>Text (wird angezeigt, wenn Cookie nicht erlaubt)</target>
 			</trans-unit>
 			<trans-unit id="settings.script.script">
+				<source>Script</source>
 				<target>Eingebundenes Script</target>
 			</trans-unit>
 			<trans-unit id="settings.script.bild">
+				<source>Show image if Cookie is not accepted</source>
 				<target>Bild (wird angezeigt, wenn Cookie nicht erlaubt)</target>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.nurlink">
+				<source>Only show link to cookie box</source>
 				<target>Nur Link zur Cookiefreigabe einfügen</target>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.imprint">
+				<source>Imprint url</source>
 				<target>Link zum Impressum</target>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.change">
+				<source>Last change in cookie configuration</source>
 				<target>Letzte Änderung an den Cookies</target>
 			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.cookielifetime">
+				<source>Lifetime of the consent cookie in days</source>
+				<target>Laufzeit des Einwilligungs-Cookies in Tagen</target>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.cookielifetime.description">
+				<source>After this time, visitors are asked for their consent again. 0 = value from TypoScript or site settings (default: 365 days). Browsers limit the lifetime to 400 days. A change applies as soon as a visitor saves a new choice.</source>
+				<target>Nach dieser Zeit werden Besucher erneut nach ihrer Einwilligung gefragt. 0 = Wert aus TypoScript bzw. den Site-Einstellungen (Standard: 365 Tage). Browser begrenzen die Laufzeit auf 400 Tage. Eine Änderung gilt, sobald ein Besucher eine neue Auswahl speichert.</target>
+			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.header">
+				<source>Header in cookie box</source>
 				<target>Überschrift in Cookiebox</target>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.teaser">
+				<source>Teaser in cookie box</source>
 				<target>Einleitender Text in Cookiebox</target>
 			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.linktext">
+				<source>Text link to cookie settings</source>
 				<target>Text für Link zu Cookiefreigabe</target>
 			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton">
+				<source>Floating button for the cookie settings</source>
+				<target>Schwebender Button für die Cookie-Einstellungen</target>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.description">
+				<source>Stays visible at the bottom of the screen and opens the cookie box again. It appears on all pages that contain this plugin.</source>
+				<target>Bleibt unten am Bildschirmrand sichtbar und öffnet die Cookiebox wieder. Er erscheint auf allen Seiten, die dieses Plugin enthalten.</target>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.position">
+				<source>Position of the button</source>
+				<target>Position des Buttons</target>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.position.right">
+				<source>Bottom right</source>
+				<target>Unten rechts</target>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.position.left">
+				<source>Bottom left</source>
+				<target>Unten links</target>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.distanceside">
+				<source>Distance to the right or left edge in pixels</source>
+				<target>Abstand zum rechten bzw. linken Rand in Pixeln</target>
+			</trans-unit>
+			<trans-unit id="settings.cookiefreigabe.floatingbutton.distancebottom">
+				<source>Distance to the bottom edge in pixels</source>
+				<target>Abstand zum unteren Rand in Pixeln</target>
+			</trans-unit>
 			<trans-unit id="settings.cookiefreigabe.dataprotection">
+				<source>Privacy source url</source>
 				<target>Link zur Datenschutzerklärung</target>
 			</trans-unit>
 			<trans-unit id="settings.registration.title">
+				<source>Settings</source>
 				<target>Einstellungen</target>
 			</trans-unit>
 			<trans-unit id="settings.cookieStorage">
+				<source>Record storage page</source>
 				<target>Datensatzspeicher</target>
 			</trans-unit>
 		</body>

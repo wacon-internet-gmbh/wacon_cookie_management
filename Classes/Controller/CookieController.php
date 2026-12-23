@@ -2,12 +2,15 @@
 
 namespace Waconcookiemanagement\WaconCookieManagement\Controller;
 
-use TYPO3\CMS\Extbase\Annotation\Inject;
-use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Cache\CacheTag;
+use TYPO3\CMS\Core\Page\AssetCollector;
+use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\Resource\FileRepository;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
 /***
  *
@@ -22,11 +25,13 @@ use TYPO3\CMS\Core\Resource\FileRepository;
 
 /**
  * CookieController
+ *
+ * All actions are cacheable. Their output is the same for all visitors and must not depend
+ * on the consent cookie, which is only evaluated in the browser: by consent.js (scripts and
+ * blocked content) and waconcookiemanagement.js (cookie box and cookie list).
  */
 class CookieController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 {
-
-    
     /**
      * cookieRepository
      *
@@ -40,37 +45,67 @@ class CookieController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControlle
      * @param \Waconcookiemanagement\WaconCookieManagement\Domain\Repository\CookieRepository $cookieRepository
      * @return void
      */
-
     public function injectCookieRepository(\Waconcookiemanagement\WaconCookieManagement\Domain\Repository\CookieRepository $cookieRepository)
     {
         $this->cookieRepository = $cookieRepository;
     }
+
     public function __construct(
         private readonly FileRepository $fileRepository,
+        private readonly AssetCollector $assetCollector,
+        private readonly PageRenderer $pageRenderer,
     ) {}
-    
-    /**
-     * action list
-     *
-     * @return void
-     */
-    public function listAction()
-    {
-        if (array_key_exists("cookieStorage", $this->settings)) {
-            $cookieStorage = (int)$this->settings['cookieStorage'];
-        } else $cookieStorage = 0;
-        if (array_key_exists("change", $this->settings)) $change = $this->settings['change'];
-        else $change = 0;
-        $cookie = $_COOKIE['waconcookiemanagement'] ?? '';
-        if (strpos((string)$cookie, 'setwcm') === 0) {
-            $cookies0 = $this->cookieRepository->findBy(['kategorie' => 0]);
-        }
-        $cookiearray = explode('ts', (string)$cookie);
-        if ($change && !is_null($cookiearray['1'] ?? null)) {
-            if (substr((string)$cookiearray['1'], 0, 10) < $change)
-                setcookie("waconcookiemanagement", "", time() - 1);
-        }
 
+    /**
+     * Cookie box and the link to open it
+     */
+    public function listAction(): ResponseInterface
+    {
+        $header = $this->settings['header'] ?? '';
+        $this->view->assign('header', $header);
+
+        $teaser = $this->settings['teaser'] ?? '';
+        $this->view->assign('teaser', $teaser);
+
+        $linktext = $this->settings['linktext'] ?? '';
+        $this->view->assign('linktext', $linktext);
+
+        $imprint = $this->settings['imprint'] ?? '';
+        $this->view->assign('imprint', $imprint);
+
+        $dataprotection = $this->settings['dataProtection'] ?? '';
+        $this->view->assign('dataprotection', $dataprotection);
+
+        $nurlink = $this->settings['nurLink'] ?? '';
+        $this->view->assign('cookieanzeige', $nurlink);
+
+        // Lifetime of the consent cookie in days, one year if nothing valid is configured
+        $cookieLifetime = (int)($this->settings['cookieLifetime'] ?? 0);
+        $this->view->assign('cookieLifetime', $cookieLifetime > 0 ? $cookieLifetime : 365);
+
+        $cookies0 = $this->cookieRepository->findBy(['kategorie' => 0]);
+        $this->view->assign('cookies0', $cookies0);
+        $cookies1 = $this->cookieRepository->findBy(['kategorie' => 1]);
+        $this->view->assign('cookies1', $cookies1);
+        $cookies2 = $this->cookieRepository->findBy(['kategorie' => 2]);
+        $this->view->assign('cookies2', $cookies2);
+        $cookies3 = $this->cookieRepository->findBy(['kategorie' => 3]);
+        $this->view->assign('cookies3', $cookies3);
+        $this->view->assign('pageid', $this->request->getAttribute('frontend.page.information')->getId());
+        $this->addCacheTags('tx_waconcookiemanagement_domain_model_cookie');
+        return $this->htmlResponse(
+            $this->view->render()
+            . $this->renderFloatingButton()
+            . $this->renderChangeDate()
+            . $this->renderGoogleTagManager([$cookies1, $cookies2, $cookies3])
+        );
+    }
+
+    /**
+     * List of all cookies
+     */
+    public function cookielistAction(): ResponseInterface
+    {
         $header = $this->settings['header'] ?? '';
         $this->view->assign('header', $header);
 
@@ -90,93 +125,6 @@ class CookieController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControlle
         $this->view->assign('cookieanzeige', $nurlink);
 
         $cookies0 = $this->cookieRepository->findBy(['kategorie' => 0]);
-        //$cookies0 = $this->cookieRepository->findAll();
-        //\TYPO3\CMS\Extbase\Utility\DebuggerUtility::var_dump($cookies0);
-        $this->view->assign('cookies0', $cookies0);
-        $cookies1 = $this->cookieRepository->findBy(['kategorie' => 1]);
-        $this->view->assign('cookies1', $cookies1);
-        $cookies2 = $this->cookieRepository->findBy(['kategorie' => 2]);
-        $this->view->assign('cookies2', $cookies2);
-        $cookies3 = $this->cookieRepository->findBy(['kategorie' => 3]);
-        $this->view->assign('cookies3', $cookies3);
-        // $this->view->assign('cookieanzeige', '1');
-        if ($cookiearray['0'] == "max"|| $cookiearray['0'] == "setwcmmax") {
-            $cookie1check = 1;
-            $cookie2check = 1;
-            $cookie3check = 1;
-        } else {
-
-            $cookies = explode('c', $cookiearray['0']);
-            $cookie1check = 0;
-            foreach ($cookies1 as $check) {
-                if (in_array($check->getUid(), $cookies)) $cookie1check = 1;
-            }
-            $cookie2check = 0;
-            foreach ($cookies2 as $check) {
-                if (in_array($check->getUid(), $cookies)) $cookie2check = 1;
-            }
-            $cookie3check = 0;
-            foreach ($cookies3 as $check) {
-                if (in_array($check->getUid(), $cookies)) $cookie3check = 1;
-            }
-        }
-        //$pageid = $GLOBALS['TSFE']->id;
-        $pageInformation = $this->request->getAttribute('frontend.page.information');
-$pageId = $pageInformation->getId();
-        $this->view->assign('pageid', $pageId);
-        $this->view->assign('cookie1check', $cookie1check);
-        $this->view->assign('cookie2check', $cookie2check);
-        $this->view->assign('cookie3check', $cookie3check);
-        return $this->responseFactory->createResponse()
-            ->withAddedHeader('Content-Type', 'text/html; charset=utf-8')
-            ->withBody($this->streamFactory->createStream($this->view->render()));
-
-    }
-
-    /**
-     * action list
-     *
-     * @return void
-     */
-    public function cookielistAction()
-    {
-        if (array_key_exists("change", $this->settings)) $change = $this->settings['change'];
-        else $change = 0;
-        if (array_key_exists("cookieStorage", $this->settings)) {
-            $cookieStorage = (int)$this->settings['cookieStorage'];
-        } else $cookieStorage = 0;
-
-        $cookie = $_COOKIE['waconcookiemanagement'] ?? '';
-        $cookiearray = explode('ts', (string)$cookie);
-        if ($change && !is_null($cookiearray['1'] ?? null)) {
-            if (substr((string)$cookiearray['1'], 0, 10) < $change)
-                setcookie("waconcookiemanagement", "", time() - 1);
-        }
-        if (array_key_exists("header", $this->settings)) $header = $this->settings['header'];
-        else $header = '';
-        $this->view->assign('header', $header);
-
-        if (array_key_exists("teaser", $this->settings)) $teaser = $this->settings['teaser'];
-        else $teaser = '';
-        $this->view->assign('teaser', $teaser);
-
-        if (array_key_exists("linktext", $this->settings)) $linktext = $this->settings['linktext'];
-        else $linktext = '';
-        $this->view->assign('linktext', $linktext);
-
-        if (array_key_exists("imprint", $this->settings)) $imprint = $this->settings['imprint'];
-        else $imprint = '';
-        $this->view->assign('imprint', $imprint);
-
-        if (array_key_exists("dataProtection", $this->settings)) $dataprotection = $this->settings['dataProtection'];
-        else $dataprotection = '';
-        $this->view->assign('dataprotection', $dataprotection);
-
-        if (array_key_exists("nurLink", $this->settings)) $nurlink = $this->settings['nurLink'];
-        else $nurlink = '';
-        $this->view->assign('cookieanzeige', $nurlink);
-
-        $cookies0 = $this->cookieRepository->findBy(['kategorie' => 0]);
         $this->view->assign('cookies0', $cookies0);
 
         $cookies1 = $this->cookieRepository->findBy(['kategorie' => 1]);
@@ -187,81 +135,36 @@ $pageId = $pageInformation->getId();
 
         $cookies3 = $this->cookieRepository->findBy(['kategorie' => 3]);
         $this->view->assign('cookies3', $cookies3);
-        if ($cookiearray['0'] == "max") {
-            $cookie1check = 1;
-            $cookie2check = 1;
-            $cookie3check = 1;
-        } else {
-            $cookies = explode('c', $cookiearray['0']);
-            $cookie1check = 0;
-            foreach ($cookies1 as $check) {
-                if (in_array($check->getUid(), $cookies)) $cookie1check = 1;
-            }
-            $cookie2check = 0;
-            foreach ($cookies2 as $check) {
-                if (in_array($check->getUid(), $cookies)) $cookie2check = 1;
-            }
-            $cookie3check = 0;
-            foreach ($cookies3 as $check) {
-                if (in_array($check->getUid(), $cookies)) $cookie3check = 1;
-            }
-        }
-        $this->view->assign('cookie1check', $cookie1check);
-        $this->view->assign('cookie2check', $cookie2check);
-        $this->view->assign('cookie3check', $cookie3check);
-        return $this->responseFactory->createResponse()
-            ->withAddedHeader('Content-Type', 'text/html; charset=utf-8')
-            ->withBody($this->streamFactory->createStream($this->view->render()));
+        $this->addCacheTags('tx_waconcookiemanagement_domain_model_cookie');
+        return $this->htmlResponse($this->view->render() . $this->renderChangeDate());
     }
 
     /**
-     * action show
-     *
-     * @return void
+     * External content or script that needs consent
      */
-    public function showAction()
+    public function showAction(): ResponseInterface
     {
-        $cookie = $_COOKIE['waconcookiemanagement'] ?? '';
         $content2 = $this->settings['bild'] ?? null;
         $direct = $this->settings['direct'] ?? null;
 
         $currentContentObject = $this->request->getAttribute('currentContentObject');
-        // ID of current tt_content record, if available 
+        // ID of current tt_content record, if available
         $uid = $currentContentObject->data['uid'] ?? 0;
-     
+
         /** @var FileReference[] $fileObjects */
-        $fileObjects = $this->fileRepository->findByRelation('tt_content', 'image', $uid );
-  
-        $showcookie = $this->settings['cookie'];
+        $fileObjects = $this->fileRepository->findByRelation('tt_content', 'image', $uid);
+
+        $showcookie = (int)($this->settings['cookie'] ?? 0);
         $nocookiecontentarray = null;
         $cookiecontentarray = null;
-        if (array_key_exists('nocookiecontent', $this->settings)) $nocookiecontentarray = explode(',', $this->settings['nocookiecontent']) ?? null;
+        if (array_key_exists('nocookiecontent', $this->settings)) $nocookiecontentarray = explode(',', $this->settings['nocookiecontent']);
 
-        $content1 = '';
-
-        if (strpos($cookie, 'setwcm') === 0) {
-            $cookie = substr($cookie, 6);
-        }
-        $cookiearray = explode('ts', $cookie);
-        $content1 = '';
-        $active = 0;
         $content1 = $this->settings['script'] ?? null;
-        if (array_key_exists('cookiecontent', $this->settings)) $cookiecontentarray = explode(',', $this->settings['cookiecontent']) ?? null;
-        if ($cookiearray[0] == 'max') {
-            $active = 1;
-        } else {
-            $res = explode("c", $cookiearray[0]);
-            foreach ($res as $value) {
-                if ($value == $this->settings['cookie']) {
-                    $active = 1;
-                }
-            }
-        }
+        if (array_key_exists('cookiecontent', $this->settings)) $cookiecontentarray = explode(',', $this->settings['cookiecontent']);
 
         $mycookie = $this->cookieRepository->findByUid($showcookie);
-        $this->view->assign('cookietext', $this->settings['text']);
+        $this->view->assign('cookietext', $this->settings['text'] ?? '');
         $this->view->assign('content1', $content1);
-        $this->view->assign('active', $active);
         $this->view->assign('uid', $uid);
         $this->view->assign('cookiecontentarray', $cookiecontentarray);
         $this->view->assign('nocookiecontentarray', $nocookiecontentarray);
@@ -270,57 +173,169 @@ $pageId = $pageInformation->getId();
         $this->view->assign('cookieuid', $showcookie);
         $this->view->assign('mycookie', $mycookie);
         $this->view->assign('direct', $direct);
-        return $this->responseFactory->createResponse()
-            ->withAddedHeader('Content-Type', 'text/html; charset=utf-8')
-            ->withBody($this->streamFactory->createStream($this->view->render()));
+
+        $this->addCacheTags('tx_waconcookiemanagement_domain_model_cookie');
+        foreach (array_merge([$uid], $cookiecontentarray ?? [], $nocookiecontentarray ?? []) as $contentUid) {
+            if ((int)$contentUid > 0) {
+                $this->addCacheTags('tt_content_' . (int)$contentUid);
+            }
+        }
+        return $this->htmlResponse($this->renderForConsent($showcookie));
     }
 
-     /**
-     * action show
-     *
-     * @return void
+    /**
+     * Script without visible content that needs consent
      */
-    public function headerscriptAction()
+    public function headerscriptAction(): ResponseInterface
     {
-        $cookie = $_COOKIE['waconcookiemanagement'] ?? '';
-        if (strpos($cookie, 'setwcm') === 0) {
-            $cookie = substr($cookie, 6);
+        $showcookie = (int)($this->settings['cookie'] ?? 0);
+        $content1 = $this->settings['script'] ?? null;
+        $this->view->assign('content1', $content1);
+        $this->view->assign('cookieuid', $showcookie);
+        $uid = (int)($this->request->getAttribute('currentContentObject')->data['uid'] ?? 0);
+        if ($uid > 0) {
+            $this->addCacheTags('tt_content_' . $uid);
         }
-        $cookiearray = explode('ts', $cookie);
-        $showcookie = $this->settings['cookie'] ?? null;
-        $content1 = $this->settings['script'] ?? null;
-        $content1 = '';
-        $active = 0;
-        $content1 = $this->settings['script'] ?? null;
-         if ($cookiearray[0] == 'max') {
-            $active = 1;
-        } else {
-            $res = explode("c", $cookiearray[0]);
-            foreach ($res as $value) {
-                if ($value == $this->settings['cookie']) {
-                    $active = 1;
+        return $this->htmlResponse($this->renderForConsent($showcookie));
+    }
+
+    /**
+     * Renders the template once with and once without consent, because the choice of the visitor
+     * is unknown when the page is cached. The content that needs consent is delivered as escaped
+     * text, so that nothing in it is loaded before consent.js has checked the consent cookie.
+     */
+    private function renderForConsent(int $cookieUid): string
+    {
+        $contentObject = $this->request->getAttribute('currentContentObject');
+        if ($contentObject?->getUserObjectType() === ContentObjectRenderer::OBJECTTYPE_USER_INT) {
+            // Not cached, see below
+            $this->view->assign('active', $this->hasConsent($cookieUid) ? 1 : 0);
+            return $this->view->render();
+        }
+
+        $assets = $this->assetCollector->getState();
+        $pageAssets = $this->pageRenderer->getState();
+        $this->view->assign('active', 1);
+        $content = trim($this->view->render());
+
+        // Content elements which are displayed after consent may add files to the page (e.g. the script
+        // of a map) or may not be cacheable. Such files would be loaded without consent on a cached
+        // page, so render this element for each visitor. The page can not be cached statically then.
+        if ($contentObject !== null && (
+            str_contains($content, '<!--INT_SCRIPT')
+            || $assets != $this->assetCollector->getState()
+            || $pageAssets != $this->pageRenderer->getState()
+        )) {
+            $this->assetCollector->updateState($assets);
+            $this->pageRenderer->updateState($pageAssets);
+            $contentObject->convertToUserIntObject();
+            return '';
+        }
+
+        $this->view->assign('active', 0);
+        $blocked = trim($this->view->render());
+        $this->view->assignMultiple([
+            'cookieuid' => $cookieUid,
+            'blocked' => $blocked,
+            // Keeps double quotes, because TYPO3 searches for "fileadmin/ etc. to add config.absRefPrefix
+            'escapedContent' => str_replace(['&', '<', '>', "'"], ['&amp;', '&lt;', '&gt;', '&#039;'], $content),
+        ]);
+        return trim($this->view->render('Consent'));
+    }
+
+    /**
+     * Only use this for content that is not cached
+     */
+    private function hasConsent(int $cookieUid): bool
+    {
+        $consent = (string)($this->request->getCookieParams()['waconcookiemanagement'] ?? '');
+        $consent = explode('ts', preg_replace('/^setwcm/', '', $consent))[0];
+        return $consent === 'max' || ($cookieUid > 0 && in_array((string)$cookieUid, explode('c', $consent), true));
+    }
+
+    /**
+     * Choices made before this date are deleted by waconcookiemanagement.js. This is
+     * not part of the templates, so that it also works with overridden templates.
+     */
+    private function renderChangeDate(): string
+    {
+        $change = (int)($this->settings['change'] ?? 0);
+        return $change > 0 ? '<template class="wcm-change" data-change="' . $change . '"></template>' : '';
+    }
+
+    /**
+     * Button that stays visible on the screen and opens the cookie box. It is hidden until
+     * waconcookiemanagement.js has moved it to its position. The distances are data attributes,
+     * because a Content Security Policy may forbid inline styles. This is not part of the
+     * templates, so that it also works with overridden templates.
+     */
+    private function renderFloatingButton(): string
+    {
+        if (!(bool)($this->settings['floatingButton'] ?? false)) {
+            return '';
+        }
+        $position = ($this->settings['floatingButtonPosition'] ?? '') === 'left' ? 'left' : 'right';
+        $label = trim((string)($this->settings['linktext'] ?? ''));
+        if ($label === '') {
+            $label = LocalizationUtility::translate('cookiefreigabe.setcookie', 'WaconCookieManagement') ?? 'Cookie Settings';
+        }
+        $label = htmlspecialchars($label);
+        return '<button type="button" class="wcm-floating wcm-floating-' . $position . '" hidden'
+            . ' data-side="' . $this->getDistance('floatingButtonDistanceSide') . '"'
+            . ' data-bottom="' . $this->getDistance('floatingButtonDistanceBottom') . '"'
+            . ' aria-haspopup="dialog" aria-label="' . $label . '" title="' . $label . '">'
+            . '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">'
+            . '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"'
+            . ' d="M12.5 3a4 4 0 0 0 4 4.5a4 4 0 0 0 4.5 4.5a9 9 0 1 1-8.5-9z"/>'
+            . '<g fill="currentColor"><circle cx="8.5" cy="9.5" r="1.4"/><circle cx="8" cy="15" r="1.4"/>'
+            . '<circle cx="12.5" cy="12.5" r="1.4"/><circle cx="14.5" cy="16.5" r="1.4"/></g>'
+            . '</svg></button>';
+    }
+
+    /**
+     * Distance of the floating button in pixels, 20 if nothing is configured. 0 is a valid value.
+     */
+    private function getDistance(string $setting): int
+    {
+        $distance = $this->settings[$setting] ?? '';
+        return is_numeric($distance) ? max(0, (int)$distance) : 20;
+    }
+
+    /**
+     * Data for waconcookiemanagement.js, which loads the Google Tag Manager after consent. This is
+     * not part of the templates, so that it also works with overridden templates.
+     *
+     * @param iterable[] $cookieGroups Cookies which are not necessary
+     */
+    private function renderGoogleTagManager(array $cookieGroups): string
+    {
+        $containerId = trim((string)($this->settings['googleTagManagerId'] ?? ''));
+        if (!preg_match('/^GTM-[A-Z0-9]+$/', $containerId)) {
+            return '';
+        }
+        $consentTypes = [];
+        foreach ($cookieGroups as $cookies) {
+            foreach ($cookies as $cookie) {
+                $types = GeneralUtility::trimExplode(',', (string)$cookie->getGoogleConsent(), true);
+                if ($types !== []) {
+                    $consentTypes[$cookie->getUid()] = $types;
                 }
             }
         }
-        $this->view->assign('active', $active);
-        $this->view->assign('content1', $content1);
-        $this->view->assign('cookieuid', $showcookie);
-        return $this->responseFactory->createResponse()
-            ->withAddedHeader('Content-Type', 'text/html; charset=utf-8')
-            ->withBody($this->streamFactory->createStream($this->view->render()));
-    }
-
-    public function render(): string
-    {
-        $request = $this->getRequest($this->renderingContext);
-        return $request !== null ? 'Request found' : 'No request found';
-    }
-
-    private function getRequest(): ServerRequestInterface|null
-    {
-        if ($this->renderingContext->hasAttribute(ServerRequestInterface::class)) {
-            return $this->renderingContext->getAttribute(ServerRequestInterface::class);
+        if ($consentTypes === []) {
+            return '';
         }
-        return null;
+        return '<template class="wcm-gtm" data-id="' . $containerId . '" data-consent="'
+            . htmlspecialchars(json_encode($consentTypes)) . '"></template>';
+    }
+
+    /**
+     * Clears the cached page when one of these records is changed
+     */
+    private function addCacheTags(string ...$tags): void
+    {
+        $this->request->getAttribute('frontend.cache.collector')?->addCacheTags(
+            ...array_map(static fn(string $tag) => new CacheTag($tag), $tags)
+        );
     }
 }

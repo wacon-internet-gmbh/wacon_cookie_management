@@ -1,52 +1,59 @@
 ![](https://www.wacon.de/fileadmin/template/img/wacon_logo.svg)
 # Wacon Cookie Management(WCM)
-WCM is a typo3 extension that enables website visitors to control and manage the usage of cookies on the website(commonly known as "cookie consent box"). Thus it helps website owner to be in line with the rules of the General Data Protection Regulation (GDPR) which took effect on 25 May 2018.
+WCM is a TYPO3 extension that enables website visitors to control and manage the usage of cookies on the website(commonly known as "cookie consent box"). Thus it helps website owner to be in line with the rules of the General Data Protection Regulation (GDPR) which took effect on 25 May 2018.
 
 
 ## Compatibility
 
-| Extension | TYPO3   | PHP       | Support / Development                |
-|-----------|---------|-----------|--------------------------------------|
-| dev-main  | 10 - 12 | 8.0 - 8.2 | features, bugfixes, security updates |
-| 4.0       | 11 - 12 | 8.0 - 8.2 | features, bugfixes, security updates |
-| 3.5       | 10 - 11 | 7.4 - 8.1 | bugfixes, security updates           |
-| 3.3 - 3.4 | 10 - 11 | 7.4 - 8.1 | bugfixes, security updates           |
-| 3.2       | 10 - 11 | 7.4       | bugfixes, security updates           |
-| 2.0 - 2.1 | 9 - 10  |           | none                                 |
-| 1.1 - 1.2 | 7 - 9   |           | none                                 |
+| Extension | TYPO3       | PHP                 |
+|-----------|-------------|---------------------|
+| 7.x - 8.x | 13.4 - 14   | 8.2 or higher       |
+| 5.x - 6.x | 12.4 - 13.4 | 8.1 or higher       |
+| 4.x       | 11.5 - 12.4 | 7.4 or higher       |
+| 3.x       | 10.4 - 11.5 | 7.4 or higher       |
+| 2.x       | 9.5 - 10.4  |                     |
+| 1.x       | 7.6 - 9.5   |                     |
 
-
+## Update to version 8
+Version 8.0.0 changes the behaviour of existing websites, e.g. jQuery is no longer loaded and cookies that are not accepted are deleted. Please read the update notes in [CHANGES.md](CHANGES.md) before you update.
 
 ## Installation & Configuration
-1. Download the extension wacon_cookie-management from the TYPO3 Repository or gitHub. Install the extension and activate it with the extension manager.
+1. Install the extension with composer (`composer req waconcookiemanagement/wacon-cookie-management`) or download it from the TYPO3 Extension Repository and activate it in the extension manager.
+2. Add the site set "WaconCookieManagement" to your site or include the static template "Wacon Cookie Management" in your root template. Do not use both.
 
-2. Include the template "Wacon Cookie Management" in your root template
-
-## Cookies 
-1. Create a folder in your page tree(e.g. "cookies")
-2. Switch to the list module and add a new record(Wacon Cookie Management -> Cookie) for each used cookie
-3. Fill out the fields according for each cookie
-4. Enter the exact cookie names in the field "Cookie name", separated by comma. "*" is a wildcard (e.g. "_ga, _ga_*"). These cookies are deleted when a visitor withdraws the consent. Please note: cookies are only deleted if their names are entered in this field. Cookies of other domains (e.g. facebook.com) cannot be deleted
+## Cookies
+1. Create a folder in your page tree (e.g. "cookies")
+2. Enter the ID of this folder in the TypoScript constant / site setting `plugin.tx_waconcookiemanagement_cookiefreigabe.settings.cookieStorage`
+3. Switch to the list module and add a new record (Wacon Cookie Management -> Cookie) for each used cookie
+4. Fill out the fields for each cookie
+5. Enter the exact cookie names in the field "Cookie name", separated by comma. "*" is a wildcard (e.g. "_ga, _ga_*"). Cookies the visitor has not accepted are deleted, but only if their names are entered in this field. Cookies of other domains (e.g. facebook.com) cannot be deleted
 
 ## Include plugin
-1. Create a "plugin"-content element "Cookie Freigabe"
-As this content element is responsible for the first pop-up & represents the button to open the cookie consent box, make sure it is part of the main template, e.g. by including it in the footer.
-
+1. Create a content element "WCM Cookie - configuration".
+This content element shows the cookie box on the first visit and the link to open it again. Make sure it is part of every page, e.g. by including it in the footer.
 2. Configure the plugin
-* force pop-up for first visitors (e.g. due to tracking code)
-* link to the imprint page
-* link to the legal notice page
-* the cookie folder
+* only show the link to the cookie box (the box does not open automatically on the first visit)
+* header and text of the cookie box, text of the link
+* floating button (optional): stays visible at the bottom of the screen and opens the cookie box again, with position (right or left) and distances to the edges
+* privacy page (the box does not open automatically on this page)
+* imprint page
+* last change in the cookie configuration: visitors who made their choice before this date are asked again
+* the lifetime of the consent cookie in days (0 = value from TypoScript, default: 365)
 
-## Include external scripts
-Each external script that is used by the website and is responsible for a cookie you defined in your cookie folder has to be encapsulated with the plugin "Externes Script einbinden":
-1. Create a plugin content element "Externes Script einbinden"
-2. Define the needed cookie
-3. Define the JavaScript-Code that is proposed to be added to the page if this cookie is enabled
-4. If you wish to show disabled elements(e.g. represented by a frosted glas effect) like googleMaps, Twitter Time etc. you can define an appropriate image and a short text(e.g. "click here to enable me")
+## Include external scripts and content
+Each external script or content that needs consent has to be included with this extension:
+1. Create a content element "WCM Include external resource"
+2. Select the required cookie. Without a cookie, the content is only loaded after "accept all"
+3. Enter the script or HTML code, or select content elements that are displayed after consent
+4. If the content is visible (e.g. Google Maps), you can define an image, a short text (e.g. "click here to enable me") or content elements that are displayed until the visitor gives consent
+
+Use the content element "WCM Include script in header" for scripts without visible content, e.g. for statistics.
+
+## More functions
+See [Documentation/Configuration/Index.rst](Documentation/Configuration/Index.rst) for static caching, Google Tag Manager with Consent Mode v2, own templates, links to the cookie box in texts and scripts in the `<head>`.
 
 ## License
-The extension is licensed unter the GNU General Public License v2
+The extension is licensed under the GNU General Public License v2
 
 ## More information
 [Find more information on our website](https://www.wacon.de/typo3-service/eigene-extensions/wacon-cookie-management.html "information about the TYPO3 Extension wacon_cookie_management")

@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Output of Show.html and Headerscript.html on cached pages. consent.js replaces the blocked content,
+	which starts at the <template>, by the content in data-content if the visitor has given consent.
+	The script must neither be loaded with "defer" nor with "async", so that the content is part of
+	the page as if it had been delivered by the server.
+</f:comment>
+<f:if condition="{blocked}"><template class="wcm-blocked"></template><f:format.raw>{blocked}</f:format.raw></f:if><script src="{f:uri.resource(path: 'JavaScript/consent.js', extensionName: 'WaconCookieManagement')}" data-cookie="{cookieuid}" data-content='<f:format.raw>{escapedContent}</f:format.raw>'></script>
+</html>

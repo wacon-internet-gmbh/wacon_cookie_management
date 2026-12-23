@@ -4,3 +4,8 @@
 
 # Documentation
 /Documentation-GENERATED-temp/
+
+# System and editor files
+.DS_Store
+*.swp
+.wget-hsts

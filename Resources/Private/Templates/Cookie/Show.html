@@ -76,7 +76,7 @@
 					</f:if>
 					
 					<f:if condition="{setlink}">
-					<div class="{cookieset} cookiecontent cookieuid-{cookieuid} script" tabindex="0" data-id="{cookieuid}" role="button" aria-label="{mycookie.nocookietext} {cookietext}"><f:format.raw>{setlink}</f:format.raw>
+					<div class="{cookieset} cookiecontent cookieuid-{cookieuid} script" tabindex="0" data-id="{cookieuid}" role="button"<f:if condition="!{cookietext} && !{mycookie.nocookietext} && !{nocookiecontentarray.0}"> aria-label="{mycookie.bezeichnung}"</f:if>><f:format.raw>{setlink}</f:format.raw>
 					</div></f:if>
 				</f:else>
 			</f:if>

@@ -57,6 +57,79 @@
                             </config>
                         
                     </settings.linktext>
+                    <settings.floatingButton>
+
+                            <label>
+                                LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.floatingbutton
+                            </label>
+                            <description>
+                                LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.floatingbutton.description
+                            </description>
+                            <onChange>reload</onChange>
+                            <config>
+                                <type>check</type>
+                                <renderType>checkboxToggle</renderType>
+                                <default>0</default>
+                            </config>
+
+                    </settings.floatingButton>
+                    <settings.floatingButtonPosition>
+
+                            <label>
+                                LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.floatingbutton.position
+                            </label>
+                            <displayCond>FIELD:settings.floatingButton:=:1</displayCond>
+                            <config>
+                                <type>select</type>
+                                <renderType>selectSingle</renderType>
+                                <default>right</default>
+                                <items type="array">
+                                    <numIndex index="0" type="array">
+                                        <label>LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.floatingbutton.position.right</label>
+                                        <value>right</value>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <label>LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.floatingbutton.position.left</label>
+                                        <value>left</value>
+                                    </numIndex>
+                                </items>
+                            </config>
+
+                    </settings.floatingButtonPosition>
+                    <settings.floatingButtonDistanceSide>
+
+                            <label>
+                                LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.floatingbutton.distanceside
+                            </label>
+                            <displayCond>FIELD:settings.floatingButton:=:1</displayCond>
+                            <config>
+                                <type>number</type>
+                                <size>10</size>
+                                <default>20</default>
+                                <range>
+                                    <lower>0</lower>
+                                    <upper>500</upper>
+                                </range>
+                            </config>
+
+                    </settings.floatingButtonDistanceSide>
+                    <settings.floatingButtonDistanceBottom>
+
+                            <label>
+                                LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.floatingbutton.distancebottom
+                            </label>
+                            <displayCond>FIELD:settings.floatingButton:=:1</displayCond>
+                            <config>
+                                <type>number</type>
+                                <size>10</size>
+                                <default>20</default>
+                                <range>
+                                    <lower>0</lower>
+                                    <upper>500</upper>
+                                </range>
+                            </config>
+
+                    </settings.floatingButtonDistanceBottom>
                     <settings.dataProtection>
                        
                             <label>
@@ -102,6 +175,25 @@
                             </config>
 
                     </settings.change>
+                    <settings.cookieLifetime>
+
+                            <label>
+                                LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.cookielifetime
+                            </label>
+                            <description>
+                                LLL:EXT:wacon_cookie_management/Resources/Private/Language/Backend.xlf:settings.cookiefreigabe.cookielifetime.description
+                            </description>
+                            <config>
+                                <type>number</type>
+                                <size>10</size>
+                                <default>0</default>
+                                <range>
+                                    <lower>0</lower>
+                                    <upper>400</upper>
+                                </range>
+                            </config>
+
+                    </settings.cookieLifetime>
 
                     <settings.cookieStorage>
 
